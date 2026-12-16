@@ -33,3 +33,7 @@ Open `index.html` in a text editor. Near the top are:
 
 ## Checks
 `python3 main.py --screenshot out.png` and `python3 main.py --self-test out.json` run the game in a headless Chrome. `python3 main.py` on its own opens the game in your browser.
+
+## Licence
+
+Apache License 2.0 for the code and original content (see `LICENSE`); the exceptions are listed in `CREDITS.md`. To help, see `CONTRIBUTING.md`.
