@@ -1,0 +1,469 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "tile size",
+   "group": "screen",
+   "value": 32,
+   "estimated": true,
+   "unit": "px",
+   "source": "index.html T"
+  },
+  {
+   "name": "internal resolution width",
+   "group": "screen",
+   "value": 640,
+   "estimated": true,
+   "unit": "px",
+   "source": "index.html W"
+  },
+  {
+   "name": "internal resolution height",
+   "group": "screen",
+   "value": 376,
+   "estimated": true,
+   "unit": "px",
+   "source": "index.html H"
+  },
+  {
+   "name": "hop distance",
+   "group": "movement",
+   "value": 32,
+   "estimated": true,
+   "unit": "px",
+   "source": "tryHop"
+  },
+  {
+   "name": "hop duration",
+   "group": "movement",
+   "value": 0.12,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.hopTime"
+  },
+  {
+   "name": "hold repeat interval",
+   "group": "movement",
+   "value": 0.22,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.holdRepeat"
+  },
+  {
+   "name": "player hitbox half-width",
+   "group": "movement",
+   "value": 10,
+   "estimated": true,
+   "unit": "px",
+   "source": "MECH.hitHalf"
+  },
+  {
+   "name": "hop up",
+   "group": "controls",
+   "value": "Arrow Up / W / D-pad up / swipe up / tap",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "hop down",
+   "group": "controls",
+   "value": "Arrow Down / S",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "hop left",
+   "group": "controls",
+   "value": "Arrow Left / A",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "hop right",
+   "group": "controls",
+   "value": "Arrow Right / D",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "confirm",
+   "group": "controls",
+   "value": "Enter / Space / gamepad A / OK",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "pause",
+   "group": "controls",
+   "value": "P / Esc / gamepad Start",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "music toggle",
+   "group": "controls",
+   "value": "M",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "sound effects toggle",
+   "group": "controls",
+   "value": "N",
+   "estimated": true,
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "row 1 log speed",
+   "group": "lanes",
+   "value": 44,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "LANE_DEFS"
+  },
+  {
+   "name": "row 2 container speed",
+   "group": "lanes",
+   "value": -54,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "LANE_DEFS"
+  },
+  {
+   "name": "row 3 log speed",
+   "group": "lanes",
+   "value": 30,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "LANE_DEFS"
+  },
+  {
+   "name": "row 5 drone speed",
+   "group": "lanes",
+   "value": 118,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "LANE_DEFS"
+  },
+  {
+   "name": "row 6 truck speed",
+   "group": "lanes",
+   "value": -46,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "LANE_DEFS"
+  },
+  {
+   "name": "row 7 car speed",
+   "group": "lanes",
+   "value": 72,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "LANE_DEFS"
+  },
+  {
+   "name": "row 8 bug speed",
+   "group": "lanes",
+   "value": -36,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "LANE_DEFS"
+  },
+  {
+   "name": "container sink cycle",
+   "group": "lanes",
+   "value": 7,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.diveCycle"
+  },
+  {
+   "name": "container under water",
+   "group": "lanes",
+   "value": 1.8,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.diveSink..diveRise"
+  },
+  {
+   "name": "virus from level",
+   "group": "lanes",
+   "value": 3,
+   "estimated": true,
+   "source": "MECH.virusLevel"
+  },
+  {
+   "name": "virus speed",
+   "group": "lanes",
+   "value": 50,
+   "estimated": true,
+   "unit": "px/s",
+   "source": "MECH.virusSpeed"
+  },
+  {
+   "name": "level up every",
+   "group": "levels",
+   "value": 3,
+   "estimated": true,
+   "unit": "questions",
+   "source": "MECH.levelEvery"
+  },
+  {
+   "name": "speed increase per level",
+   "group": "levels",
+   "value": 0.15,
+   "estimated": true,
+   "unit": "x",
+   "source": "MECH.speedStep"
+  },
+  {
+   "name": "max speed multiplier",
+   "group": "levels",
+   "value": 1.6,
+   "estimated": true,
+   "unit": "x",
+   "source": "MECH.maxSpeedMult"
+  },
+  {
+   "name": "starting lives",
+   "group": "health",
+   "value": 3,
+   "estimated": true,
+   "source": "GAME_CONFIG.startLives"
+  },
+  {
+   "name": "max lives",
+   "group": "health",
+   "value": 5,
+   "estimated": true,
+   "source": "GAME_CONFIG.maxLives"
+  },
+  {
+   "name": "extra life at",
+   "group": "health",
+   "value": 5000,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.extraLifeAt"
+  },
+  {
+   "name": "crossing timer",
+   "group": "timers",
+   "value": 30,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.crossTime"
+  },
+  {
+   "name": "respawn delay",
+   "group": "timers",
+   "value": 1.2,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.dieAnim"
+  },
+  {
+   "name": "spawn invulnerability",
+   "group": "timers",
+   "value": 1.0,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.invAfterSpawn"
+  },
+  {
+   "name": "fact shown after right answer",
+   "group": "timers",
+   "value": 2.6,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.revealOk"
+  },
+  {
+   "name": "fact shown after wrong answer",
+   "group": "timers",
+   "value": 3.6,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.revealWrong"
+  },
+  {
+   "name": "arcade questions",
+   "group": "modes",
+   "value": 12,
+   "estimated": true,
+   "source": "GAME_CONFIG.arcadeQuestions"
+  },
+  {
+   "name": "daily five questions",
+   "group": "modes",
+   "value": 5,
+   "estimated": true,
+   "source": "GAME_CONFIG.dailyQuestions"
+  },
+  {
+   "name": "survival ends on",
+   "group": "modes",
+   "value": "first wrong answer",
+   "estimated": true,
+   "unit": "nextQuestion",
+   "source": "design choice (original game)"
+  },
+  {
+   "name": "points per new row",
+   "group": "scoring",
+   "value": 10,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.hop"
+  },
+  {
+   "name": "points per right answer",
+   "group": "scoring",
+   "value": 250,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.correct"
+  },
+  {
+   "name": "time bonus per second left",
+   "group": "scoring",
+   "value": 10,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.timeBonus"
+  },
+  {
+   "name": "streak bonus per extra streak",
+   "group": "scoring",
+   "value": 50,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.streak"
+  },
+  {
+   "name": "token",
+   "group": "scoring",
+   "value": 50,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.token"
+  },
+  {
+   "name": "clock or shield pickup",
+   "group": "scoring",
+   "value": 25,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.power"
+  },
+  {
+   "name": "clear bonus per life",
+   "group": "scoring",
+   "value": 500,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.lifeBonus"
+  },
+  {
+   "name": "perfect run bonus",
+   "group": "scoring",
+   "value": 1000,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.perfect"
+  },
+  {
+   "name": "pickup interval min",
+   "group": "pickups",
+   "value": 7,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.pickupEvery"
+  },
+  {
+   "name": "pickup interval max",
+   "group": "pickups",
+   "value": 11,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.pickupEvery"
+  },
+  {
+   "name": "pickup lifetime",
+   "group": "pickups",
+   "value": 9,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.pickupLife"
+  },
+  {
+   "name": "clock bonus",
+   "group": "pickups",
+   "value": 10,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.clockBonus"
+  },
+  {
+   "name": "timer cap",
+   "group": "pickups",
+   "value": 45,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.maxTimer"
+  },
+  {
+   "name": "shield invulnerability",
+   "group": "pickups",
+   "value": 1.5,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.invAfterShield"
+  },
+  {
+   "name": "hint closes wrong gates",
+   "group": "pickups",
+   "value": 2,
+   "estimated": true,
+   "source": "collect"
+  },
+  {
+   "name": "high score table size",
+   "group": "scores",
+   "value": 10,
+   "estimated": true,
+   "source": "topScores"
+  },
+  {
+   "name": "max name length",
+   "group": "scores",
+   "value": 10,
+   "estimated": true,
+   "unit": "characters",
+   "source": "GAME_CONFIG.maxNameLength"
+  },
+  {
+   "name": "music and effects separate",
+   "group": "audio",
+   "value": true,
+   "estimated": true,
+   "source": "Snd.mus / Snd.fx"
+  },
+  {
+   "name": "title music tempo",
+   "group": "audio",
+   "value": 104,
+   "estimated": true,
+   "unit": "BPM",
+   "source": "SONGS.title"
+  },
+  {
+   "name": "game music tempo",
+   "group": "audio",
+   "value": 140,
+   "estimated": true,
+   "unit": "BPM",
+   "source": "SONGS.game"
+  }
+ ]
+}
