@@ -12,4 +12,4 @@ The game is a single offline HTML file: it makes no network requests, stores onl
 
 ## How it's checked
 
-Every push and pull request runs CodeQL on `index.html` (the generated `index-open.html` is skipped), a dependency review, `npm audit` on the test tools, a gitleaks secret scan of the full history and an OWASP ZAP baseline scan of the game. OpenSSF Scorecard runs weekly.
+Every push and pull request runs CodeQL on `index.html` (the generated `index-open.html` is skipped), a dependency review and a gitleaks secret scan of the full history. An OWASP ZAP baseline scan of the game runs on every push to main and weekly. Dependabot alerts on vulnerable dependencies and opens pull requests to fix them. OpenSSF Scorecard runs weekly.

@@ -99,7 +99,7 @@ npm ci && npm test                     # browser tests for both editions
 
 `npm test` plays both editions in headless Chrome (set `CHROME_PATH` if Chrome isn't at `/usr/bin/google-chrome`): each must load with no page errors and no network requests, respond to real key presses (choose a mode, start, hop left, right and up, pause, music and sound effects), pass every self-test step, and draw the play and results screens.
 
-CI runs everything on every pull request: the general-edition build (and a check that the committed `index-open.html` matches it), the self-test, the browser tests, CodeQL, a dependency review, `npm audit`, a gitleaks secret scan and an OWASP ZAP scan of the game.
+CI runs everything on every pull request: the general-edition build (and a check that the committed `index-open.html` matches it), the self-test, the browser tests, CodeQL, a dependency review and a gitleaks secret scan. An OWASP ZAP scan of the game runs on pushes to main and weekly.
 
 ### Changing questions or settings
 
