@@ -9,6 +9,6 @@
     "selftest": "python3 main.py --self-test shots/selftest.json"
   },
   "devDependencies": {
-    "puppeteer-core": "26.0.0"
+    "puppeteer-core": "26.1.0"
   }
 }
