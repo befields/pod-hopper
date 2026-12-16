@@ -7,6 +7,11 @@ Hop your hero across a busy road and a river of floating logs and containers. Th
 - To put it on a website later, upload the same file.
 - The title and name-entry screens show the official Red Hat logo, unaltered.
 
+## Two editions
+- `index.html` is the Red Hat edition: the title and name-entry screens show the official Red Hat logo.
+- `index-open.html` is the general edition: the same game with the game's own pixel-font name in place of the logo. The hero keeps its red hat, and quiz questions about Red Hat products stay.
+- Edit only `index.html`, then run `python3 tools/brand.py` to rebuild `index-open.html`. `python3 tools/brand.py --check` tells you if it is out of date.
+
 ## Controls
 - **Hop:** arrow keys or WASD, a gamepad D-pad or stick, or on a touchscreen the on-screen pad or a swipe.
 - **Enter / Space / gamepad A / OK:** start and confirm. **P or Esc:** pause (Q quits from pause).
