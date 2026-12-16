@@ -10,6 +10,10 @@
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![One HTML file](https://img.shields.io/badge/one-HTML_file-555)](index.html)
 [![Works offline](https://img.shields.io/badge/works-offline-2e7d32)](#-run-it-build-it-check-it)
+[![CI](https://github.com/befields/pod-hopper/actions/workflows/ci.yml/badge.svg)](https://github.com/befields/pod-hopper/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/befields/pod-hopper/actions/workflows/codeql.yml/badge.svg)](https://github.com/befields/pod-hopper/actions/workflows/codeql.yml)
+[![Security](https://github.com/befields/pod-hopper/actions/workflows/security.yml/badge.svg)](https://github.com/befields/pod-hopper/actions/workflows/security.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/befields/pod-hopper/badge)](https://scorecard.dev/viewer/?uri=github.com/befields/pod-hopper)
 
 ### [▶ Play now](https://befields.github.io/arcade-remix/#play=pod-hopper)
 
@@ -90,7 +94,12 @@ python3 tools/brand.py --check   # fails if index-open.html is out of date
 python3 main.py --self-test out.json   # scripted checks (move, act, HUD), results as JSON
 python3 main.py --screenshot out.png   # a screenshot of the game
 python3 main.py                        # opens the game in your browser
+npm ci && npm test                     # browser tests for both editions
 ```
+
+`npm test` plays both editions in headless Chrome (set `CHROME_PATH` if Chrome isn't at `/usr/bin/google-chrome`): each must load with no page errors and no network requests, respond to real key presses (choose a mode, start, hop left, right and up, pause, music and sound effects), pass every self-test step, and draw the play and results screens.
+
+CI runs everything on every pull request: the general-edition build (and a check that the committed `index-open.html` matches it), the self-test, the browser tests, CodeQL, a dependency review, `npm audit`, a gitleaks secret scan and an OWASP ZAP scan of the game.
 
 ### Changing questions or settings
 
@@ -109,6 +118,8 @@ Plain HTML, CSS and JavaScript in one file, with no libraries. The art is drawn 
 | `index-open.html` | The general edition, built from `index.html` by `tools/brand.py`; don't edit it by hand |
 | `tools/brand.py` | Writes `index-open.html`; `--check` says if it is out of date |
 | `main.py` | Opens the game, or runs the headless self-test and screenshot |
+| `package.json`, `tests/browser.cjs` | The pinned test tools and the headless browser tests |
+| `.github/workflows/` | CI, CodeQL, security scans and OpenSSF Scorecard |
 | `MECHANICS.md`, `mechanics.json` | Every gameplay value (speeds, timers, scoring, pickups) and the constant that holds it |
 | `CREDITS.md` | Credits and the licence exceptions |
 | `docs/screenshots/` | The screenshots in this README |

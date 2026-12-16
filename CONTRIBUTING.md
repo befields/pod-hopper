@@ -11,7 +11,7 @@ Thanks for helping. Small pull requests are easiest to review: one idea per pull
 
 ## Build and test
 
-Open `index.html` in a browser to play. `python3 main.py --self-test out.json` runs the scripted checks in headless Chrome. See the README.
+Open `index.html` in a browser to play. `python3 main.py --self-test out.json` runs the scripted checks in headless Chrome, and `npm ci && npm test` runs the browser tests for both editions. CI runs them and the security scans on every pull request. See the README.
 
 ## Two editions
 
