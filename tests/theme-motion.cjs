@@ -63,6 +63,51 @@ const hudLum = (page) => page.evaluate(() => {
   return (0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2]) / 255;
 });
 
+async function pad(browser, file) {
+  const name = `${file} gamepad Select and Y`;
+  const t = await open(browser, file);
+  const { page } = t;
+  const fails = [];
+  const check = (ok, msg) => { if (!ok) fails.push(msg); return ok; };
+  try {
+    await sleep(600);
+    // A stand-in gamepad: the test presses and releases its buttons by number (standard mapping).
+    await page.evaluate(() => { window.__pad = { buttons: Array.from({ length: 17 }, () => ({ pressed: false })), axes: [0, 0] }; navigator.getGamepads = () => [window.__pad]; });
+    const tap = async (i) => { await page.evaluate((n) => { window.__pad.buttons[n].pressed = true; }, i); await sleep(250); await page.evaluate((n) => { window.__pad.buttons[n].pressed = false; }, i); await sleep(250); };
+    let s = await get(page);
+    const l0 = s.light, c0 = s.calm;
+    await tap(8); s = await get(page);
+    check(s.light === !l0 && s.calm === c0, `Select switches light mode (light ${l0} -> ${s.light}, calm ${s.calm})`);
+    await tap(3); s = await get(page);
+    check(s.calm === !c0 && s.light === !l0, `Y switches Pause motion (calm ${c0} -> ${s.calm})`);
+    await tap(8); await tap(3); s = await get(page);
+    check(s.light === l0 && s.calm === c0, `pressing each again switches back (light ${s.light}, calm ${s.calm})`);
+    check((await saved(page)).light === l0, 'the gamepad choice is saved like the keys');
+  } catch (e) { fails.push(e.message); }
+  return finish(name, t, fails);
+}
+
+async function turnHint(browser, file) {
+  const name = `${file} phone portrait: turn-sideways hint`;
+  const t = await open(browser, file);
+  const { page } = t;
+  const fails = [];
+  const check = (ok, msg) => { if (!ok) fails.push(msg); return ok; };
+  try {
+    const shown = async (w, h) => {
+      await page.setViewport({ width: w, height: h, isMobile: true, hasTouch: true });
+      await sleep(400);
+      return page.evaluate(() => { const el = document.getElementById('turn'), r = el.getBoundingClientRect(), c = document.getElementById('c').getBoundingClientRect();
+        return { on: getComputedStyle(el).display !== 'none', clear: r.bottom <= c.top, inside: r.left >= 0 && r.right <= innerWidth, size: parseFloat(getComputedStyle(el).fontSize) }; });
+    };
+    const p = await shown(390, 844);
+    check(p.on && p.clear && p.inside && p.size >= 16, `a phone held upright shows the hint above the game, on screen, at 16 px or more (${JSON.stringify(p)})`);
+    const l = await shown(844, 390);
+    check(!l.on, 'a phone held sideways shows no hint');
+  } catch (e) { fails.push(e.message); }
+  return finish(name, t, fails);
+}
+
 async function keys(browser, file) {
   const name = `${file} L and R keys, saved`;
   const t = await open(browser, file);
@@ -291,6 +336,8 @@ async function contrast(browser, file) {
   try {
     for (const file of EDITIONS) {
       fails.push(...await keys(browser, file));
+      fails.push(...await pad(browser, file));
+      fails.push(...await turnHint(browser, file));
       fails.push(...await system(browser, file));
       fails.push(...await controls(browser, file));
       fails.push(...await calmPlay(browser, file));
