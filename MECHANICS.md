@@ -53,19 +53,23 @@ Source: `LANE_DEFS` (estimated). Objects wrap over a 960 px loop (`LOOP`).
 | Starting lives | 3 (max 5) | `GAME_CONFIG.startLives`, `maxLives` (estimated) |
 | Extra life | once, at 5000 points | `MECH.extraLifeAt` (estimated) |
 | Crossing timer | 30 s per crossing, resets on respawn and on each new question | `MECH.crossTime` (estimated) |
-| Lose a life | hit by road traffic or the virus, falling in the water, carried off screen, timer reaches 0, entering the wrong gate | `die`, `answer` (estimated) |
+| Lose a life | hit by road traffic or the virus, falling in the water, carried off screen, timer reaches 0. A wrong gate costs points, not a life | `die` (estimated) |
 | Death animation / respawn delay | 1.2 s, then respawn at the start | `MECH.dieAnim` (estimated) |
 | Invulnerable after respawn | 1.0 s | `MECH.invAfterSpawn` (estimated) |
 
 ## Questions and modes
 | Mode | Rules | Source |
 |---|---|---|
-| Arcade | 12 random questions, 3 lives; ends after 12 answers or 0 lives | `GAME_CONFIG.arcadeQuestions` (estimated) |
-| Daily Five | 5 questions picked from today's date, so everyone gets the same set and gate order | `GAME_CONFIG.dailyQuestions` (estimated) |
-| Survival | endless; one wrong answer ends the run (crashes still cost lives) | `nextQuestion` (estimated) |
+| Arcade | 12 questions, 3 from each level in order, 3 lives; ends when every question (and every comeback) is answered, or at 0 lives | `GAME_CONFIG.arcadeQuestions`, `pickQuestions` (estimated) |
+| Daily Five | 5 questions picked from today's date (one per level plus one from level 3 or 4), so everyone gets the same set and gate order | `GAME_CONFIG.dailyQuestions` (estimated) |
+| Survival | endless; the third wrong answer ends the run (second tries don't count); crashes still cost lives | `MECH.survivalMisses` (estimated) |
 
-- Question bank: 64 questions in 6 kinds (Know the tech, Customer says, Upstream match, Then and now, Odd one out, Name that output). `QUESTIONS`
-- After each answer, the fact is shown for 2.6 s (right) or 3.6 s (wrong, with the right answer). Enter skips after 0.9 s. `MECH.revealOk`, `MECH.revealWrong`
+- Question bank: 64 questions in 4 levels of 16, in 7 kinds. Level 1 *What it's for* (Pick the tool), level 2 *Where it comes from* (Upstream match, Then and now), level 3 *Read the output* (Name that output), level 4 *The customer says* (Customer says, Odd one out). Half the bank (32) is the applied kinds: Customer says, Name that output, Odd one out. `QUESTIONS`, `LEVELS`
+- Questions come in level order, so they get harder as the traffic speeds up. Each level opens with a card that names it and says what you'll learn; play waits until Enter (or 15 s). `setupQuestion`, `MECH.cardAuto`
+- After each answer, play stops and a large fact card shows the answer, the fact, a docs or man page, and after a wrong answer what your pick really is (`GLOSS`). It holds until Enter (allowed after 0.6 s for a right answer, 1.5 s for a wrong one), or moves on by itself after 7 s (right) or 20 s (wrong). `MECH.revealOk`, `MECH.revealWrong`, `MECH.revealOkMin`, `MECH.revealWrongMin`
+- A wrong answer costs 100 points (never below 0) and the question comes back 3 questions later, with the gates in a new order, for one second try worth 125 points. `MECH.pts.wrong`, `MECH.comebackGap`, `MECH.pts.comeback`
+- The end screen (after a clear, a game over, or Q from pause) shows the score, right first time, a rating (Expert 90%+, Pro 75%+, On your way 50%+, Keep practising), "You can now" lines, the next step, and review pages with every miss: the question, your pick, the answer, the fact, the docs page and how the second try went. If the run ended mid-question, that question is on the review too. `endInfo`, `drawReview`
+- How to play is in the title pages and in the pause menu (H, or left/right). `pauseHelp`
 
 ## Scoring
 | Event | Points | Source |
@@ -76,8 +80,10 @@ Source: `LANE_DEFS` (estimated). Objects wrap over a 960 px loop (`LOOP`).
 | Streak bonus | +50 x (streak - 1) | `MECH.pts.streak` (estimated) |
 | Token pickup | +50 | `MECH.pts.token` (estimated) |
 | Clock / shield pickup | +25 | `MECH.pts.power` (estimated) |
-| Clear bonus (Arcade/Daily) | +500 per life left | `MECH.pts.lifeBonus` (estimated) |
-| Perfect run (all right) | +1000 | `MECH.pts.perfect` (estimated) |
+| Right second try | +125 instead of +250 | `MECH.pts.comeback` (estimated) |
+| Wrong gate | -100 (never below 0) | `MECH.pts.wrong` (estimated) |
+| Clear bonus (Arcade/Daily, rating Pro or better) | +500 per life left | `MECH.pts.lifeBonus`, `MECH.passPct` (estimated) |
+| Perfect run (no misses) | +1000 | `MECH.pts.perfect` (estimated) |
 
 ## Pickups
 Every 7-11 s (random), up to 2 at a time, each lasting 9 s (blinking for the last 2 s). 45% appear on the grass, 30% ride on a log, 25% sit on the road. `MECH.pickupEvery`, `MECH.pickupLife`
@@ -86,10 +92,10 @@ Every 7-11 s (random), up to 2 at a time, each lasting 9 s (blinking for the las
 | Token | 45% | +50 points |
 | Clock | 20% | +10 s on the timer (max 45 s) |
 | Shield | 20% | blocks one road or virus hit, then 1.5 s invulnerable; cleared on each new question |
-| Hint | 15% | closes 2 wrong gates (once per question) |
+| Hint | 15% | closes 1 wrong gate (once per question) |
 
 ## Computer player (attract demo and self-test)
-`autopilot()` looks ahead at the lanes. It hops up when the next row will stay safe for about 0.5 s, lines up with the right gate on the safe rows, and on the top river row hops sideways or drifts toward the gate. If its spot is about to turn dangerous, it dodges down or sideways.
+`autopilot()` aims at the right gate (the self-test can aim it at another, `G.aim`), looks ahead at the lanes. It hops up when the next row will stay safe for about 0.5 s, lines up with the right gate on the safe rows, and on the top river row hops sideways or drifts toward the gate. If its spot is about to turn dangerous, it dodges down or sideways.
 
 ## High scores
 - Saved on the device (browser localStorage key `podhopper.scores`); up to 1000 entries. A top-10 Hall of Fame is shown for each mode.

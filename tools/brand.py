@@ -32,7 +32,7 @@ RULES = [
      "  text('OPEN SOURCE', cx, y + sc, '#ffffff', sc, 'center', null);\n"
      "  text('ARCADE', cx, y + sc + 9 * sc, '#ffd23f', sc, 'center', null);\n"
      "  logoWant = null;\n}"),
-    ("LEARN RED HAT AND OPEN SOURCE TECH IN 3 MINUTES", "LEARN OPEN SOURCE TECH IN 3 MINUTES"),
+    ("LEARN RED HAT AND OPEN SOURCE TECH IN 5 MINUTES", "LEARN OPEN SOURCE TECH IN 5 MINUTES"),
 ]
 
 
