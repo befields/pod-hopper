@@ -1,26 +1,27 @@
 # AGENTS.md
 
-Instructions for AI coding agents (and the people using them) working on **Pod Hopper**: an open source crossing quiz: hop across the road and river into the gate with the right answer. One offline HTML file.
+Instructions for AI coding agents (and the people using them) working on **Pod Hopper**: a retro pixel crossing quiz about Red Hat and open source tech, in one offline HTML file.
 
 Read `CONTRIBUTING.md` too; everything there applies. If the two ever disagree, the stricter rule wins.
 
 ## Project
 
-- Source: `index.html`.
-- `index-open.html`, the general edition, is built from it by `python3 tools/brand.py`. Never edit it by hand.
+- Source: `index.html` (the whole game, Red Hat edition: code, pixel art, questions and music).
+- `index-open.html`, the general edition, is built from it by `python3 tools/brand.py` (`npm run build`). Rebuild it and commit it with your change; never edit it by hand.
+- Every fact a question states has its source in `docs/facts.md`; every gameplay number is in `MECHANICS.md` and `mechanics.json`. What the checks cover and the repo layout are in `docs/development.md`.
 
 ```bash
 npm ci
-python3 tools/brand.py   # rebuilds index-open.html
+python3 tools/brand.py   # index.html → index-open.html (--check: is it out of date?)
 npm test                 # browser tests, both editions
-npm run selftest         # scripted checks (python3 main.py --self-test)
+npm run selftest         # the game's scripted self-test (python3 main.py --self-test)
 ```
 
-Node.js 22 or later. The browser tests use Google Chrome; set `CHROME_PATH` if it is not at `/usr/bin/google-chrome`. The tests are heavy, so run one group at a time on a small machine.
+Node.js 22 or later and Python 3. The browser tests use Google Chrome; set `CHROME_PATH` if it is not at `/usr/bin/google-chrome`. The tests are heavy, so run one at a time on a small machine.
 
-**Editions.** Both editions must keep working. The Red Hat edition shows the official logos; the general edition shows none.
+**Editions.** Both editions must keep working. The Red Hat edition shows the official Red Hat logo; the general edition shows none. CI checks that the committed `index-open.html` matches the build.
 
-**House rules.** See "House rules" in `CONTRIBUTING.md`: one offline file, no network calls, tracking or external scripts; keyboard, touch, light and dark modes and reduced motion keep working.
+**House rules.** See "House rules" in `CONTRIBUTING.md`: one offline file, no network calls, tracking or external scripts; keyboard, touch and gamepad keep working. The game has no light mode or Pause motion setting yet.
 
 ## Safety rules
 
