@@ -19,10 +19,12 @@ These run the game in a headless Chrome.
 python3 main.py --self-test out.json   # scripted checks (move, act, HUD), results as JSON
 python3 main.py --screenshot out.png   # a screenshot of the game
 python3 main.py                        # opens the game in your browser
-npm ci && npm test                     # browser tests for both editions
+npm ci && npm test                     # browser tests for both editions (npm run test:browser, then npm run test:theme)
 ```
 
 `npm test` plays both editions in headless Chrome (set `CHROME_PATH` if Chrome isn't at `/usr/bin/google-chrome`): each must load with no page errors and no network requests, respond to real key presses (choose a mode, start on the level card, hop left, right and up, pause, How to play from pause, music and sound effects, Q to the end screen and its review page), pass every self-test step, and draw the play and results screens.
+
+`npm run test:theme` (`tests/theme-motion.cjs`) checks light mode and Pause motion in both editions: L and R switch them, they are saved in localStorage and come back after a reload, and they leave music, sound, the mode and the hero alone (M and N still do only their jobs); `prefers-color-scheme: light` and `prefers-reduced-motion: reduce` set them on a first visit and a saved choice wins; the title and pause buttons switch them with a click; with Pause motion the title screen stands still, a right answer shows no confetti, and the game stays playable; and key text in light mode (title, the settings buttons, the HUD question, the pause menu, the fact card, the end screen) is at least 4.5:1 against its background and never dark text on red.
 
 The self-test also checks the learning rules: every question fits its gates, has a gloss for every choice and never contains its own answer; picking gates by position, label length or matching words never reaches a passing rating (a full Arcade run played that way); a level card holds play; a wrong gate costs no life, the fact card holds for 5 s with the road stopped, and the question comes back; and the end screen teaches after losing every life before answering, after Q from pause, and after a Survival run.
 
@@ -37,7 +39,7 @@ Open `index.html` in a text editor. Near the top are:
 
 ## README screenshots
 
-`node tools/readme-shots.cjs [out-dir]` captures the four README screenshots from `index.html` at 1280 × 752: the live title screen, then the `?shot=play`, `?shot=fact` and `?shot=results` states, as PNG files in `shots/` by default. Convert each one with `magick shots/<name>.png -resize 1280x -strip -quality 82 docs/screenshots/<name>.webp`.
+`node tools/readme-shots.cjs [out-dir]` captures the four README screenshots from `index.html` at 1280 × 752: the live title screen, then the `?shot=play`, `?shot=fact` and `?shot=results` states (dark, with motion; add `?theme=light` or `&motion=paused` to any address to see the other looks), as PNG files in `shots/` by default. Convert each one with `magick shots/<name>.png -resize 1280x -strip -quality 82 docs/screenshots/<name>.webp`.
 
 ## How it's made
 
@@ -49,7 +51,7 @@ Plain HTML, CSS and JavaScript in one file, with no libraries. The art is drawn 
 | `index-open.html` | The general edition, built from `index.html` by `tools/brand.py`; don't edit it by hand |
 | `tools/brand.py` | Writes `index-open.html`; `--check` says if it is out of date |
 | `main.py` | Opens the game, or runs the headless self-test and screenshot |
-| `package.json`, `tests/browser.cjs` | The pinned test tools and the headless browser tests |
+| `package.json`, `tests/browser.cjs`, `tests/theme-motion.cjs` | The pinned test tools, the headless browser tests and the light mode and Pause motion tests |
 | `.github/workflows/` | CI, CodeQL, security scans and OpenSSF Scorecard |
 | `MECHANICS.md`, `mechanics.json` | Every gameplay value (speeds, timers, scoring, pickups) and the constant that holds it |
 | `docs/facts.md` | The source and date checked for every fact the game shows |

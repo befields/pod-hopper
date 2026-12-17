@@ -22,7 +22,7 @@ Edit only `index.html`, then run `python3 tools/brand.py` to rebuild the general
 - One offline file. No network calls, no tracking, no external scripts.
 - Every fact is checked against the official documentation. Add the page you checked to the pull request.
 - Original art, music, levels and ideas only. No characters, art or levels from other games, and nothing generated from someone else's work.
-- Keyboard, touch and gamepad must keep working. (The game has no light mode or Pause motion setting yet; adding them is welcome.)
+- Keyboard, touch and gamepad, light and dark modes, and Pause motion must keep working. Light mode is a palette of its own (text at least 4.5:1, never dark text on red), and Pause motion stops decoration, not the game.
 - Official logos and fonts are used unaltered.
 
 ## Found a bug or a wrong answer?

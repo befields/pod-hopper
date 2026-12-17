@@ -29,8 +29,8 @@ RULES = [
      "  // General edition: the game's own name in its pixel font, no logo image.\n"
      "  const lh = 16 * sc, lw = 72 * sc, pad = 10 * sc;\n"),
     ("  logoWant = { x: cx - lw / 2, y: y + sc, w: lw };\n}",
-     "  text('OPEN SOURCE', cx, y + sc, '#ffffff', sc, 'center', null);\n"
-     "  text('ARCADE', cx, y + sc + 9 * sc, '#ffd23f', sc, 'center', null);\n"
+     "  textFixed('OPEN SOURCE', cx, y + sc, '#ffffff', sc, 'center', null);\n"
+     "  textFixed('ARCADE', cx, y + sc + 9 * sc, '#ffd23f', sc, 'center', null);\n"
      "  logoWant = null;\n}"),
     ("LEARN RED HAT AND OPEN SOURCE TECH IN 5 MINUTES", "LEARN OPEN SOURCE TECH IN 5 MINUTES"),
 ]

@@ -19,6 +19,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     for (const [name, query] of SHOTS) {
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 752 });
+      // the README shows the default look: dark, with motion, whatever the machine's own settings
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }, { name: 'prefers-reduced-motion', value: 'no-preference' }]);
       await page.goto('file://' + path.join(ROOT, 'index.html') + query);
       await page.bringToFront();
       await page.waitForFunction(() => window.PodHopper, { timeout: 30000 });
