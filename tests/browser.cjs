@@ -1,6 +1,8 @@
 // Headless browser tests for both editions (index.html, Red Hat; index-open.html, general):
 //  1. normal play: loads with no page errors and no network requests, and real key presses
-//     change the mode and title page, start a game, hop left, right and up, pause and switch music;
+//     change the mode and title page, start a game (the level 1 card shows first and Enter closes it),
+//     hop left, right and up, pause, open How to play from pause, switch music, and end the run with Q
+//     on the teaching end screen;
 //  2. ?selftest=1: every step of the game's built-in self-test passes;
 //  3. ?shot=play and ?shot=results: the screen is drawn (the canvas is not blank) in that state.
 // Usage: node tests/browser.cjs   (CHROME_PATH overrides /usr/bin/google-chrome; pictures go to shots/)
@@ -15,7 +17,9 @@ const EDITIONS = [
   { file: 'index.html', logo: true },
   { file: 'index-open.html', logo: false },
 ];
-const SELFTEST_STEPS = ['title', 'start', 'move', 'act', 'hazard', 'pickup', 'hud', 'audio', 'level4', 'scores'];
+const SELFTEST_STEPS = ['title', 'start', 'move', 'act', 'hazard', 'pickup', 'hud', 'audio', 'level4', 'scores',
+  // the Arcade learning standard: question bank rules, surface cues can't win, level cards, comeback and hold, teaching end screens
+  'bank', 'surface', 'card', 'comeback', 'endloss', 'quit', 'survival'];
 const TILE = 32;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -74,7 +78,11 @@ async function realInput(browser, ed) {
 
     await press(page, 'Enter', 400);
     s = await get(page);
-    if (!check(s.state === 'play' && !s.demo && s.phase === 'run', `Enter starts a game (state ${s.state}, phase ${s.phase})`)) return await finish(name, t, fails);
+    check(s.state === 'play' && !s.demo && s.phase === 'card' && s.card === 1 && s.drawn.includes('level-card'), `Enter starts a game on the level 1 card (state ${s.state}, phase ${s.phase}, card ${s.card})`);
+    await sleep(900);
+    await press(page, 'Enter', 300);
+    s = await get(page);
+    if (!check(s.state === 'play' && !s.demo && s.phase === 'run', `Enter closes the level card and play starts (state ${s.state}, phase ${s.phase})`)) return await finish(name, t, fails);
 
     const x0 = s.x;
     await press(page, 'ArrowLeft', 50); await settled(page);
@@ -100,6 +108,12 @@ async function realInput(browser, ed) {
     await press(page, 'KeyP');
     s = await get(page);
     check(s.state === 'paused', `P pauses (state ${s.state})`);
+    await press(page, 'KeyH');
+    s = await get(page);
+    check(s.pauseHelp && s.drawn.includes('pause-help'), `H opens How to play from pause (help ${s.pauseHelp})`);
+    await press(page, 'KeyH');
+    s = await get(page);
+    check(!s.pauseHelp && s.state === 'paused', `H again goes back to the pause menu (help ${s.pauseHelp})`);
     await press(page, 'Enter');
     s = await get(page);
     check(s.state === 'play', `Enter resumes (state ${s.state})`);
@@ -111,6 +125,19 @@ async function realInput(browser, ed) {
     s = await get(page);
     check(s.sfx === !f0 && s.music === !m0, `N switches only the sound effects (effects ${f0} -> ${s.sfx})`);
     await press(page, 'KeyM'); await press(page, 'KeyN');
+
+    // Q from pause ends the run on the teaching end screen, not straight on the title
+    await press(page, 'KeyP'); await press(page, 'KeyQ', 400);
+    s = await get(page);
+    check(s.state === 'results' && s.end && s.end.canNow.length >= 2 && s.end.next.length >= 2 && s.end.review.length >= 1 && s.drawn.includes('end-cannow'),
+      `P then Q shows the end screen with "you can now", next steps and the open question (state ${s.state}, review ${s.end && s.end.review.length})`);
+    await press(page, 'ArrowRight');
+    s = await get(page);
+    check(s.resPage === 1 && s.drawn.includes('end-review'), `Arrow Right turns to the review page (page ${s.resPage})`);
+    await sleep(1000);
+    await press(page, 'Enter', 400);
+    s = await get(page);
+    check(s.state === 'title', `Enter after a quit goes to the title (state ${s.state})`);
   } catch (e) {
     fails.push(String(e && e.stack || e));
   }
