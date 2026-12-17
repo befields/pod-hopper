@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/screenshots/crossing.webp" alt="Pod Hopper mid-game: a pixel hero in a red hat dodges outage trucks, drones and bugs on a road below a river of log and container rafts, heading for four answer gates labelled Collection, Vault, Inventory and Facts under the question What bundles Ansible roles, modules and plugins for easy sharing?" width="720">
+<img src="docs/screenshots/crossing.webp" alt="Pod Hopper mid-game: a pixel hero in a red hat waits on the pavement below a road of outage trucks, data packets, drones and bugs and a river of log and container rafts, heading for four answer gates labelled Vault, Facts, Inventory and Galaxy under the question Your Ansible passwords must be kept in Git, encrypted. Which Ansible feature does that?" width="720">
 
 # Pod Hopper
 
@@ -21,17 +21,30 @@
 
 ## What it is
 
-A retro pixel crossing quiz with chiptune music. Hop your hero across a busy road and a river of floating logs and containers. Then jump into the gate with the right answer to a Red Hat or open source tech question. A game takes about 3 minutes, for one player, with keyboard, touch or a gamepad.
+A retro pixel crossing quiz with chiptune music. Hop your hero across a busy road and a river of floating logs and containers. Then jump into the gate with the right answer to a Red Hat or open source tech question. A round takes about 5 minutes, for one player, with keyboard, touch or a gamepad.
 
-Pick **Arcade** (12 questions), **Daily Five** (the same 5 for everyone today) or **Survival** (until your first wrong answer).
+Pick **Arcade** (12 questions), **Daily Five** (the same 5 for everyone today) or **Survival** (until your third wrong answer).
+
+New to Red Hat tech? Start with [Cluster Crossing](https://github.com/befields/cluster-crossing), the beginner tier of this quiz. Pod Hopper asks the applied questions.
 
 ## What you'll learn
 
-- **Upstream projects:** which open source project a product is built from.
-- **Red Hat products:** what RHEL, OpenShift, Ansible, Quarkus and friends are for.
-- **The commands behind them:** which command does what, and what its output looks like.
+You'll learn to:
 
-The bank has 64 questions in six kinds: *Know the tech*, *Customer says*, *Upstream match*, *Then and now*, *Odd one out* and *Name that output*. After each answer the game shows a short fact, and the results screen lists the answers worth reviewing.
+- **pick the right tool or product** for a job or a customer problem,
+- **name the open source project** behind a product, and
+- **tell which command printed** a line of output.
+
+The game has four levels, and each one opens with a card that says what it teaches:
+
+| Level | Name | You'll learn to |
+| --- | --- | --- |
+| 1 | What it's for | Pick the right tool for a job: containers, RHEL, Kubernetes, Ansible. Say why the other choices do not fit. |
+| 2 | Where it comes from | Name the open source project behind a Red Hat product. Know the new name of a renamed product. |
+| 3 | Read the output | Tell which command printed a line of output. Know what to run to check a service, a pod, the disk or the clock. |
+| 4 | The customer says | Match a customer's problem to the Red Hat product that solves it. Spot the odd one out in a product family. |
+
+The bank has 64 questions, 16 per level; half of them are applied (*Customer says*, *Name that output*, *Odd one out*). After every answer, play stops and a large fact card says why, with a docs or man page to try; after a wrong answer it also says what your pick really is. A missed question comes back later in the same run for a second try. The end screen, win, lose or quit, lists what you can now do, every miss with your pick, the answer and why, and where to go next. Every fact has a source in [`docs/facts.md`](docs/facts.md).
 
 ## 🎮 How to play
 
@@ -44,13 +57,14 @@ The bank has 64 questions in six kinds: *Know the tech*, *Customer says*, *Upstr
 | Sound effects on/off | N | Sound icon, top right | |
 
 - On the title screen, **Up/Down** picks the mode: Arcade (12 questions), Daily Five (the same 5 for everyone today) or Survival (until your first wrong answer). **Left/Right** flips between the title, the Hall of Fame and How to Play.
+- **P** pauses; from pause, **H** (or left/right) shows How to play, and **Q** ends the run on the review screen.
 - Music and sound settings are remembered.
 
-**The goal:** cross the road (traffic is a hazard), cross the river by riding the logs and containers (the water isn't safe, and some containers sink), and hop into the gate with the right answer before the 30-second crossing timer runs out. A wrong gate, a crash, the water or the timer costs a life; you start with 3. Pick up tokens for points, a clock for more time, a shield against one hit, or a hint that closes two wrong gates. Every 3 questions the level goes up and everything moves faster. All the numbers are in [`MECHANICS.md`](MECHANICS.md).
+**The goal:** cross the road (traffic is a hazard), cross the river by riding the logs and containers (the water isn't safe, and some containers sink), and hop into the gate with the right answer before the 30-second crossing timer runs out. A crash, the water or the timer costs a life; you start with 3. A wrong gate costs 100 points instead, and that question comes back later. Pick up tokens for points, a clock for more time, a shield against one hit, or a hint that closes one wrong gate. Every 3 questions the level goes up and everything moves faster. All the numbers are in [`MECHANICS.md`](MECHANICS.md).
 
 ### High scores at an event
 
-- When a game ends you see your score, the answers worth reviewing, and a name entry (type a name, or pick letters with up/down).
+- When a game ends you see your score, your rating, what you can now do, the review pages (left/right) and a name entry (type a name, or pick letters with up/down).
 - Scores are saved in that browser on that device, with a top 10 for each mode.
 - On the Hall of Fame screen:
   - **E** saves all scores to a `.json` file (to upload or combine later).
@@ -61,8 +75,12 @@ The bank has 64 questions in six kinds: *Know the tech*, *Customer says*, *Upstr
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/title.webp" alt="The Pod Hopper title screen in the general edition: the pixel-font logo, An open source crossing quiz, the Arcade mode with 12 questions and 3 lives, and the controls, over the road and river playfield"><br><sub>The title screen: pick Arcade, Daily Five or Survival</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/all-clear.webp" alt="The All clear results screen: score 005780, 9 of 12 right answers, best streak 5, level 4, a clear bonus of 1500, and three facts worth a review about Ansible, SELinux and Quarkus"><br><sub>The results: your score and the facts worth a review</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/title.webp" alt="The Pod Hopper title screen in the general edition: the pixel-font logo, An open source crossing quiz, what you will learn in three lines (pick the right tool or product, name the open source project behind a product, tell which command printed a line of output), the Arcade mode with 12 questions and 3 lives, and the controls"><br><sub>The title screen says what you'll learn</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/fact-card.webp" alt="The fact card after a wrong answer: Not quite, minus 100. You picked Buildah, which builds OCI container images with no daemon. Answer: Skopeo. skopeo copy moves an image straight from registry to registry, and skopeo inspect reads a remote image without pulling it. Go deeper: man skopeo-copy. This question comes back later for a second try."><br><sub>Every answer stops play for a fact card: your pick, the answer, why, and where to read more</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/all-clear.webp" alt="The All clear end screen: score 005780, 9 of 12 right first time (75%), rating Pro, a clear bonus of 1500, three You can now lines naming the tools, upstreams and commands from the run, and next steps: Operator Force or $ exit 0, Cluster Crossing as the beginner tier, and docs.redhat.com"><br><sub>The end screen: what you can now do and where to go next</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/review.webp" alt="A review page: two missed questions, each with the question, your pick and what it really is, the answer, why, the docs page, and how the second try went"><br><sub>The review: every miss, with the answer and why</sub></td>
   </tr>
 </table>
 
@@ -97,7 +115,9 @@ python3 main.py                        # opens the game in your browser
 npm ci && npm test                     # browser tests for both editions
 ```
 
-`npm test` plays both editions in headless Chrome (set `CHROME_PATH` if Chrome isn't at `/usr/bin/google-chrome`): each must load with no page errors and no network requests, respond to real key presses (choose a mode, start, hop left, right and up, pause, music and sound effects), pass every self-test step, and draw the play and results screens.
+`npm test` plays both editions in headless Chrome (set `CHROME_PATH` if Chrome isn't at `/usr/bin/google-chrome`): each must load with no page errors and no network requests, respond to real key presses (choose a mode, start on the level card, hop left, right and up, pause, How to play from pause, music and sound effects, Q to the end screen and its review page), pass every self-test step, and draw the play and results screens.
+
+The self-test also checks the learning rules: every question fits its gates, has a gloss for every choice and never contains its own answer; picking gates by position, label length or matching words never reaches a passing rating (a full Arcade run played that way); a level card holds play; a wrong gate costs no life, the fact card holds for 5 s with the road stopped, and the question comes back; and the end screen teaches after losing every life before answering, after Q from pause, and after a Survival run.
 
 CI runs everything on every pull request: the general-edition build (and a check that the committed `index-open.html` matches it), the self-test, the browser tests, CodeQL, a dependency review and a gitleaks secret scan. An OWASP ZAP scan of the game runs on pushes to main and weekly.
 
@@ -106,7 +126,7 @@ CI runs everything on every pull request: the general-edition build (and a check
 Open `index.html` in a text editor. Near the top are:
 
 - `GAME_CONFIG`: the number of questions, lives and the upload address.
-- `QUESTIONS`: each line has a kind, the question, the right answer, three wrong answers and a short fact. Keep answers to 15 characters or fewer so they fit on a gate.
+- `QUESTIONS`: each line has a level, a kind, the question, the right answer, three wrong answers, a short fact and a docs or man page. A gate label is one or two lines of up to 15 characters. Every label also needs a line in `GLOSS`, and every fact a source in `docs/facts.md`. The self-test checks these.
 
 ## How it's made
 
@@ -121,6 +141,7 @@ Plain HTML, CSS and JavaScript in one file, with no libraries. The art is drawn 
 | `package.json`, `tests/browser.cjs` | The pinned test tools and the headless browser tests |
 | `.github/workflows/` | CI, CodeQL, security scans and OpenSSF Scorecard |
 | `MECHANICS.md`, `mechanics.json` | Every gameplay value (speeds, timers, scoring, pickups) and the constant that holds it |
+| `docs/facts.md` | The source and date checked for every fact the game shows |
 | `CREDITS.md` | Credits and the licence exceptions |
 | `docs/screenshots/` | The screenshots in this README |
 

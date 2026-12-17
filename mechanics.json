@@ -271,20 +271,52 @@
    "source": "MECH.invAfterSpawn"
   },
   {
-   "name": "fact shown after right answer",
+   "name": "fact card after a right answer (moves on by itself)",
    "group": "timers",
-   "value": 2.6,
+   "value": 7,
    "estimated": true,
    "unit": "s",
    "source": "MECH.revealOk"
   },
   {
-   "name": "fact shown after wrong answer",
+   "name": "fact card after a wrong answer (moves on by itself)",
    "group": "timers",
-   "value": 3.6,
+   "value": 20,
    "estimated": true,
    "unit": "s",
    "source": "MECH.revealWrong"
+  },
+  {
+   "name": "fact card: Enter works after (right answer)",
+   "group": "timers",
+   "value": 0.6,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.revealOkMin"
+  },
+  {
+   "name": "fact card: Enter works after (wrong answer)",
+   "group": "timers",
+   "value": 1.5,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.revealWrongMin"
+  },
+  {
+   "name": "level card moves on by itself after",
+   "group": "timers",
+   "value": 15,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.cardAuto"
+  },
+  {
+   "name": "level card: Enter works after",
+   "group": "timers",
+   "value": 0.8,
+   "estimated": true,
+   "unit": "s",
+   "source": "MECH.cardMin"
   },
   {
    "name": "arcade questions",
@@ -303,10 +335,10 @@
   {
    "name": "survival ends on",
    "group": "modes",
-   "value": "first wrong answer",
+   "value": "third wrong answer (first tries only)",
    "estimated": true,
-   "unit": "nextQuestion",
-   "source": "design choice (original game)"
+   "unit": "misses",
+   "source": "MECH.survivalMisses"
   },
   {
    "name": "points per new row",
@@ -323,6 +355,38 @@
    "estimated": true,
    "unit": "points",
    "source": "MECH.pts.correct"
+  },
+  {
+   "name": "points per right second try",
+   "group": "scoring",
+   "value": 125,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.comeback"
+  },
+  {
+   "name": "points lost for a wrong gate (never below 0)",
+   "group": "scoring",
+   "value": 100,
+   "estimated": true,
+   "unit": "points",
+   "source": "MECH.pts.wrong"
+  },
+  {
+   "name": "a missed question comes back after",
+   "group": "modes",
+   "value": 3,
+   "estimated": true,
+   "unit": "questions",
+   "source": "MECH.comebackGap"
+  },
+  {
+   "name": "passing rating (right first time)",
+   "group": "scoring",
+   "value": 75,
+   "estimated": true,
+   "unit": "%",
+   "source": "MECH.passPct"
   },
   {
    "name": "time bonus per second left",
@@ -423,7 +487,7 @@
   {
    "name": "hint closes wrong gates",
    "group": "pickups",
-   "value": 2,
+   "value": 1,
    "estimated": true,
    "source": "collect"
   },
