@@ -21,7 +21,7 @@ Node.js 22 or later and Python 3. The browser tests use Google Chrome; set `CHRO
 
 **Editions.** Both editions must keep working. The Red Hat edition shows the official Red Hat logo; the general edition shows none. CI checks that the committed `index-open.html` matches the build.
 
-**House rules.** See "House rules" in `CONTRIBUTING.md`: one offline file, no network calls, tracking or external scripts; keyboard, touch and gamepad keep working. The game has no light mode or Pause motion setting yet.
+**House rules.** See "House rules" in `CONTRIBUTING.md`: one offline file, no network calls, tracking or external scripts; keyboard, touch and gamepad, light and dark modes, and Pause motion (R; M is the music) keep working.
 
 ## Safety rules
 

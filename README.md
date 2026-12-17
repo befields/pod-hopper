@@ -35,9 +35,11 @@ Four levels, 64 questions, and every fact has a source in [`docs/facts.md`](docs
 | Hop | Arrow keys or WASD | On-screen pad, or swipe | D-pad or left stick |
 | Start and confirm | Enter or Space | OK | A |
 | Pause (Q quits from pause) | P or Esc | Pause button | Start |
-| Music, sound effects | M, N | Icons, top right | |
+| Music, sound effects | M, N | Icons, top right; buttons on the title and pause screens | |
+| Light or dark | L | LIGHT MODE button on the title and pause screens | |
+| Pause motion | R | PAUSE MOTION button on the title and pause screens | |
 
-**The goal:** cross the road and the river and hop into the right gate before the 30-second timer runs out. A crash, the water or the timer costs a life; a wrong gate costs 100 points. **Modes:** Arcade (12 questions), Daily Five (the same 5 for everyone today) and Survival (until your third wrong answer). Full rules and event high scores: [`docs/playing.md`](docs/playing.md); every number: [`MECHANICS.md`](MECHANICS.md).
+**The goal:** cross the road and the river and hop into the right gate before the 30-second timer runs out. A crash, the water or the timer costs a life; a wrong gate costs 100 points. **Modes:** Arcade (12 questions), Daily Five (the same 5 for everyone today) and Survival (until your third wrong answer). Dark is the default; light mode and Pause motion follow your system settings until you pick, and are remembered. Full rules and event high scores: [`docs/playing.md`](docs/playing.md); every number: [`MECHANICS.md`](MECHANICS.md).
 
 ## Screenshots
 

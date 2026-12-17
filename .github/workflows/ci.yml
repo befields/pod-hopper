@@ -68,7 +68,11 @@ jobs:
       - name: Play both editions in headless Chrome
         env:
           CHROME_PATH: /usr/bin/google-chrome
-        run: npm test
+        run: npm run test:browser
+      - name: Light mode and Pause motion in both editions
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run test:theme
       - name: Keep the screenshots
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

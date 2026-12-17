@@ -24,10 +24,15 @@ The bank has 64 questions, 16 per level; half of them are applied (*Customer say
 | Pause | P or Esc (Q quits from pause) | Pause button | Start |
 | Music on/off | M | Music icon, top right | |
 | Sound effects on/off | N | Sound icon, top right | |
+| Light or dark | L | LIGHT MODE button on the title and pause screens | |
+| Pause motion on/off | R | PAUSE MOTION button on the title and pause screens | |
 
 - On the title screen, **Up/Down** picks the mode: Arcade (12 questions), Daily Five (the same 5 for everyone today) or Survival (until your third wrong answer). **Left/Right** flips between the title, the Hall of Fame and How to Play.
 - **P** pauses; from pause, **H** (or left/right) shows How to play, and **Q** ends the run on the review screen.
-- Music and sound settings are remembered.
+- The title screen and the pause menu have a button for each setting (music, sound effects, light mode, Pause motion); click or tap one to switch it.
+- **Light mode (L):** the game starts dark. L switches to a daytime palette: a light HUD, cards and menus with dark text, and a brighter road and river. On a first visit the game follows your system's light or dark setting.
+- **Pause motion (R):** stops the decoration while the game stays playable: the title screen's attract demo and page carousel stand still, and there is no screen shake, confetti, flashing or blinking, no rippling water, bobbing pick-ups or spinning virus. The traffic, the logs and the containers still move, because that is the game; a container about to sink turns steady white instead of flashing. It is on from the start if your system asks for reduced motion. (M was already the music key, so Pause motion is on R.)
+- Music, sound, light mode and Pause motion are remembered in that browser.
 
 **The goal:** cross the road (traffic is a hazard), cross the river by riding the logs and containers (the water isn't safe, and some containers sink), and hop into the gate with the right answer before the 30-second crossing timer runs out. A crash, the water or the timer costs a life; you start with 3. A wrong gate costs 100 points instead, and that question comes back later. Pick up tokens for points, a clock for more time, a shield against one hit, or a hint that closes one wrong gate. Every 3 questions the level goes up and everything moves faster. All the numbers are in [`MECHANICS.md`](../MECHANICS.md).
 
