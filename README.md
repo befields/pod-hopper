@@ -41,6 +41,8 @@ Four levels, 64 questions, and every fact has a source in [`docs/facts.md`](docs
 
 **The goal:** cross the road and the river and hop into the right gate before the 30-second timer runs out. A crash, the water or the timer costs a life; a wrong gate costs 100 points. **Modes:** Arcade (12 questions), Daily Five (the same 5 for everyone today) and Survival (until your third wrong answer). Dark is the default; light mode and Pause motion follow your system settings until you pick, and are remembered. Full rules and event high scores: [`docs/playing.md`](docs/playing.md); every number: [`MECHANICS.md`](MECHANICS.md).
 
+**Demo:** leave the title alone for 20 seconds and the game plays itself for about 36 seconds: it hops clear of the trucks, rides the logs and containers, and goes into the gate with the right answer, fact cards and all, then the title comes back. Any key, click, tap or gamepad button ends it (that press does nothing else). It saves nothing, makes no sound, and never starts by itself with reduced motion on (your system's setting, or Pause motion). `index.html?demo=1` starts it after 2 seconds and loops it; `&label=0` hides the DEMO label.
+
 ## Screenshots
 
 <table>
