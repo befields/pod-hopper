@@ -5,9 +5,10 @@
   "license": "Apache-2.0",
   "scripts": {
     "build": "python3 tools/brand.py",
-    "test": "node tests/browser.cjs && node tests/theme-motion.cjs",
+    "test": "node tests/browser.cjs && node tests/theme-motion.cjs && node tests/demo.cjs",
     "test:browser": "node tests/browser.cjs",
     "test:theme": "node tests/theme-motion.cjs",
+    "test:demo": "node tests/demo.cjs",
     "selftest": "python3 main.py --self-test shots/selftest.json"
   },
   "devDependencies": {

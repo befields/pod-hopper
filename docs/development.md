@@ -19,12 +19,23 @@ These run the game in a headless Chrome.
 python3 main.py --self-test out.json   # scripted checks (move, act, HUD), results as JSON
 python3 main.py --screenshot out.png   # a screenshot of the game
 python3 main.py                        # opens the game in your browser
-npm ci && npm test                     # browser tests for both editions (npm run test:browser, then npm run test:theme)
+npm ci && npm test                     # browser tests for both editions (npm run test:browser, npm run test:theme, then npm run test:demo)
 ```
 
 `npm test` plays both editions in headless Chrome (set `CHROME_PATH` if Chrome isn't at `/usr/bin/google-chrome`): each must load with no page errors and no network requests, respond to real key presses (choose a mode, start on the level card, hop left, right and up, pause, How to play from pause, music and sound effects, Q to the end screen and its review page), pass every self-test step, and draw the play and results screens.
 
 `npm run test:theme` (`tests/theme-motion.cjs`) checks light mode and Pause motion in both editions: L and R switch them, they are saved in localStorage and come back after a reload, and they leave music, sound, the mode and the hero alone (M and N still do only their jobs); `prefers-color-scheme: light` and `prefers-reduced-motion: reduce` set them on a first visit and a saved choice wins; the title and pause buttons switch them with a click; with Pause motion the title screen stands still, a right answer shows no confetti, and the game stays playable; and key text in light mode (title, the settings buttons, the HUD question, the pause menu, the fact card, the end screen) is at least 4.5:1 against its background and never dark text on red.
+
+`npm run test:demo` (`tests/demo.cjs`) checks the attract demo in both editions: `?demo=1` starts it after about 2 s of title with real gameplay, the DEMO label and no sound; a full run gets at least one answer right, ends on the title after about 36 s and loops; Enter or a click ends it at once without starting a game; `&label=0` hides the label; with no input it starts after 20 s, but never by itself with `prefers-reduced-motion` or a saved Pause motion (`?demo=1` still works then); and localStorage is the same after every run.
+
+### Attract demo
+
+| URL | What it does |
+| --- | --- |
+| `index.html?demo=1` | Starts the demo after 2 s of title and loops it (for a capture or a kiosk); the first real input stops the loop |
+| `index.html?demo=1&label=0` | The same without the DEMO label |
+
+The demo is the `demo` state: a demo game (`newGame(true)`) played by `autopilot()`, for `DEMO_LEN` seconds. It silences music and effects with `Snd.hush()`, which saves nothing, and it never writes scores or settings.
 
 The self-test also checks the learning rules: every question fits its gates, has a gloss for every choice and never contains its own answer; picking gates by position, label length or matching words never reaches a passing rating (a full Arcade run played that way); a level card holds play; a wrong gate costs no life, the fact card holds for 5 s with the road stopped, and the question comes back; and the end screen teaches after losing every life before answering, after Q from pause, and after a Survival run.
 
