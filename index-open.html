@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data: blob:; base-uri 'none'; form-action 'none'">
 <title>Pod Hopper - an open source crossing quiz</title>
 <style>
-html,body{margin:0;height:100%;background:#05060d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#05060d;overflow:hidden;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
 body{display:flex;align-items:center;justify-content:center}
 canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;outline:none;cursor:pointer}
 #touch{position:fixed;inset:0;pointer-events:none;display:none}
@@ -364,11 +365,24 @@ function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
 /* ---------- storage ---------- */
+// The scripted checks (?selftest, ?shot) use a scratch copy in memory, so opening one of those links
+// can never erase or change the real Hall of Fame or settings on a booth machine.
+const scratch = new Map();
+const area = HEADLESS
+  ? { getItem: k => scratch.has(k) ? scratch.get(k) : null, setItem: (k, v) => scratch.set(k, String(v)), removeItem: k => scratch.delete(k) }
+  : { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v), removeItem: k => localStorage.removeItem(k) };
+// A stored value of the wrong type (a hand edit, an old version) falls back to the default instead of stopping the game.
+const sameType = (v, d) => d == null ? true : Array.isArray(d) ? Array.isArray(v) : typeof d === 'object' ? !!v && typeof v === 'object' && !Array.isArray(v) : typeof v === typeof d;
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  get(k, d) { try { const s = area.getItem(k); if (s == null) return d; const v = JSON.parse(s); return sameType(v, d) ? v : d; } catch (e) { return d; } },
+  set(k, v) { try { area.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  remove(k) { try { area.removeItem(k); } catch (e) {} },
 };
+const okScore = s => !!s && typeof s === 'object' && Number.isFinite(s.score) && typeof (s.name ?? '') === 'string';
 const settings = Object.assign({ music: true, sfx: true, mode: 0 }, store.get('podhopper.settings', {}));
+if (typeof settings.music !== 'boolean') settings.music = true;
+if (typeof settings.sfx !== 'boolean') settings.sfx = true;
+if (!Number.isInteger(settings.mode) || settings.mode < 0) settings.mode = 0;
 const saveSettings = () => store.set('podhopper.settings', settings);
 // Light mode (L) and Pause motion (R). Until the player picks, the system settings decide:
 // prefers-color-scheme: light turns light mode on, prefers-reduced-motion: reduce turns Pause motion on.
@@ -380,7 +394,7 @@ const pickCalm = () => params.has('motion') ? params.get('motion') === 'paused' 
 let light = pickLight(), calm = pickCalm();
 document.documentElement.classList.toggle('light', light);
 function deviceId() { let d = store.get('podhopper.device', null); if (!d) { d = 'dev-' + Math.random().toString(36).slice(2, 10); store.set('podhopper.device', d); } return d; }
-const loadScores = () => store.get('podhopper.scores', []);
+const loadScores = () => store.get('podhopper.scores', []).filter(okScore);
 const saveScores = s => store.set('podhopper.scores', s);
 function topScores(mode, n = 10) { return loadScores().filter(s => (s.mode || 'arcade') === mode).sort((a, b) => b.score - a.score).slice(0, n); }
 
@@ -1172,8 +1186,8 @@ function updateGame(dt) {
     const k = Math.min(1, p.hop.t);
     p.x = p.hop.fx + (p.hop.tx - p.hop.fx) * k;
     if (p.hop.t >= 1) {
+      // the buffered hop waits for the checks below, so a fast player can't hop over a car or the water
       p.row = p.hop.tr; p.x = p.hop.tx; p.hop = null; land();
-      if (G.phase === 'run' && G.buffer) { const b = G.buffer; G.buffer = null; tryHop(b); }
     }
     if (G.phase !== 'run') return;
   }
@@ -1189,6 +1203,7 @@ function updateGame(dt) {
     for (const pk of G.pickups) if (pk.life > 0 && pk.row === p.row && Math.abs(pk.x - p.x) < 20) { collect(pk); pk.life = 0; }
   }
   if (!p.alive) return;
+  if (!p.hop && G.phase === 'run' && G.buffer) { const b = G.buffer; G.buffer = null; tryHop(b); }
   G.timer -= dt;
   const sec = Math.ceil(G.timer);
   if (G.timer <= 6 && sec !== G.lastTickSec && sec > 0) { G.lastTickSec = sec; gsfx('tick'); }
@@ -1401,7 +1416,8 @@ window.addEventListener('keydown', e => {
   if (state === 'scores') {
     if (e.code === 'KeyE') { exportScores(); return; }
     if (e.code === 'KeyU' && GAME_CONFIG.uploadUrl) { uploadScores(); return; }
-    if (e.code === 'Delete' && e.shiftKey) {
+    // e.repeat: holding the keys down auto-repeats, which must not count as the second, confirming press
+    if (e.code === 'Delete' && e.shiftKey && !e.repeat) {
       if (resetArmed > 0) { const keep = loadScores().filter(s => (s.mode || 'arcade') !== curModeOfTable()); saveScores(keep); toast('HALL OF FAME CLEARED'); resetArmed = 0; }
       else { resetArmed = 3; toast('PRESS SHIFT+DELETE AGAIN TO ERASE THESE SCORES'); }
       return;
@@ -2014,7 +2030,7 @@ function render() {
   if (G.shake > 0 && state === 'play' && !calm) ctx.translate(Math.round((rnd() - 0.5) * 4), Math.round((rnd() - 0.5) * 4));
   drawWorld(state === 'play' || state === 'paused' || state === 'title' || state === 'demo');
   ctx.restore();
-  drawHUD();
+  if (state !== 'title') drawHUD(); // the title screen draws over the road; the run's question text would collide with the title
   if (state === 'demo') { drawRevealBanner(); if (G.banner && G.phase === 'run') drawCenterBanner(G.banner.text, G.banner.sub, G.banner.c); drawDemoTag(); }
   else if (state === 'play' || state === 'paused') {
     drawRevealBanner();
@@ -2189,7 +2205,7 @@ function learningSteps(add) {
 function runSelfTest() {
   const steps = [];
   const add = (step, passed, detail) => steps.push({ step, passed: !!passed, detail });
-  try { localStorage.removeItem('podhopper.scores'); } catch (e) {}
+  store.remove('podhopper.scores'); // the scratch copy only (see store): the real Hall of Fame is never touched
   try {
     simulate(1);
     add('title', state === 'title' && G.demo, 'title screen with attract demo; demo hops so far: ' + G.hops);
