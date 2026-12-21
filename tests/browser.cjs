@@ -163,6 +163,45 @@ async function selfTest(browser, ed) {
   return finish(name, t, fails);
 }
 
+// Opening a test link (?selftest=1 or ?shot=) on a booth machine must leave its Hall of Fame and settings alone,
+// a bad stored value must not stop the game, and the page carries its Content-Security-Policy.
+async function safety(browser, ed) {
+  const name = `${ed.file} test links and saved data`;
+  const ctx = await browser.createBrowserContext();
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const fails = [];
+  const url = 'file://' + path.join(ROOT, ed.file);
+  const real = JSON.stringify([{ name: 'ADA', score: 4321, mode: 'arcade' }]);
+  try {
+    await page.goto(url);
+    await page.evaluate((s) => { localStorage.setItem('podhopper.scores', s); localStorage.setItem('podhopper.settings', '{"music":false}'); }, real);
+    for (const q of ['?selftest=1', '?shot=results']) {
+      await page.goto(url + q);
+      await page.waitForFunction(() => document.title === 'SELFTEST_DONE' || document.title === 'SHOT_READY', { timeout: 120000, polling: 250 });
+      const kept = await page.evaluate(() => [localStorage.getItem('podhopper.scores'), localStorage.getItem('podhopper.settings')]);
+      if (kept[0] !== real) fails.push(`${q} changed the saved Hall of Fame (now ${kept[0]})`);
+      if (kept[1] !== '{"music":false}') fails.push(`${q} changed the saved settings (now ${kept[1]})`);
+    }
+    for (const [k, v] of [['podhopper.scores', '{"x":1}'], ['podhopper.scores', '[null,{"score":"a"}]'], ['podhopper.settings', '[1]'], ['podhopper.settings', 'null']]) {
+      await page.goto(url);
+      await page.evaluate((a, b) => localStorage.setItem(a, b), k, v);
+      await page.reload();
+      await page.waitForFunction(() => window.PodHopper, { timeout: 30000 });
+      await sleep(400);
+      const st = await page.evaluate(() => window.PodHopper.inspect().state);
+      if (st !== 'title') fails.push(`with ${k} = ${v} the game did not reach the title (state ${st})`);
+    }
+    const csp = await page.$eval('meta[http-equiv="Content-Security-Policy"]', (m) => m.content).catch(() => '');
+    if (!/default-src 'none'/.test(csp)) fails.push(`no Content-Security-Policy with default-src 'none' (found "${csp}")`);
+  } catch (e) { fails.push(String(e && e.stack || e)); }
+  await ctx.close();
+  if (errors.length) fails.push('page errors: ' + errors.join(' | '));
+  console.log(`${fails.length ? 'FAIL' : 'ok  '} ${name}`);
+  return fails.map((f) => `${name}: ${f}`);
+}
+
 async function shot(browser, ed, which, state) {
   const name = `${ed.file} ?shot=${which}`;
   const t = await open(browser, ed.file, '?shot=' + which);
@@ -197,6 +236,7 @@ async function shot(browser, ed, which, state) {
     for (const ed of EDITIONS) {
       fails.push(...await realInput(browser, ed));
       fails.push(...await selfTest(browser, ed));
+      fails.push(...await safety(browser, ed));
       fails.push(...await shot(browser, ed, 'play', 'play'));
       fails.push(...await shot(browser, ed, 'results', 'results'));
     }
